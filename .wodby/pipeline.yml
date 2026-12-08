@@ -11,7 +11,10 @@ jobs:
     - clone
     - run: wodby ci init $WODBY_BUILD_ID
     - run: wodby ci run -- cargo fmt --check
-    # The service's Dockerfile builds the frontend assets and the binary.
-    - run: wodby ci build rust
+    # The service's Dockerfile builds the frontend assets and the binary. A release build of a
+    # Laravel Rust application takes longer than a step's default 10 minutes.
+    - run:
+        script: wodby ci build rust
+        timeout: 30m
     - run: wodby ci push
     - run: wodby ci deploy
